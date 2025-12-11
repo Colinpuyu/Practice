@@ -1,0 +1,205 @@
+/* Cyberpunk/JARVIS Style UI */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier New', monospace;
+  overflow: hidden;
+  background-color: #000;
+  color: #00FFFF;
+}
+
+.app-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.camera-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.three-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* HUD Elements */
+.hud-element {
+  position: absolute;
+  z-index: 10;
+  color: #00FFFF;
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 5px #00FFFF, 0 0 10px #00FFFF;
+}
+
+.top-left {
+  top: 20px;
+  left: 20px;
+  width: 300px;
+}
+
+.system-status .status-title {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed #00FFFF;
+  padding-bottom: 5px;
+}
+
+.status-indicator {
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+
+.hex-codes {
+  margin-top: 10px;
+  font-size: 0.7rem;
+  height: 80px;
+  overflow-y: scroll;
+  white-space: nowrap;
+}
+
+.hex-code {
+  display: inline-block;
+  margin-right: 5px;
+  animation: glow-pulse 2s infinite alternate;
+}
+
+.top-right {
+  top: 20px;
+  right: 20px;
+  text-align: right;
+}
+
+.jarvis-title {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.current-time {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.pulse-animation {
+  width: 10px;
+  height: 10px;
+  background-color: #00FFFF;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 10px;
+  animation: pulse 1.5s infinite;
+}
+
+.bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.tracking-status .status-label {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.tracking-status .status-value {
+  display: inline-block;
+  font-weight: bold;
+}
+
+/* Info Panel */
+.info-panel {
+  position: fixed;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid #00FFFF;
+  border-radius: 5px;
+  padding: 15px;
+  width: 300px;
+  backdrop-filter: blur(5px);
+  cursor: move;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.panel-header {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed #00FFFF;
+  padding-bottom: 5px;
+  color: #00FFFF;
+}
+
+.panel-content div {
+  margin: 8px 0;
+  font-size: 0.9rem;
+}
+
+.highlight {
+  color: #00FFFF;
+  font-weight: bold;
+  text-shadow: 0 0 5px #00FFFF;
+}
+
+/* Scan Lines Effect */
+.scan-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    transparent 0%,
+    transparent 49.9%,
+    rgba(0, 255, 255, 0.05) 50%,
+    transparent 50.1%
+  );
+  background-size: 100% 4px;
+  animation: scan 4s linear infinite;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+@keyframes glow-pulse {
+  0% { text-shadow: 0 0 5px #00FFFF; }
+  100% { text-shadow: 0 0 10px #00FFFF, 0 0 20px #00FFFF; }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Custom Scrollbar */
+.hex-codes::-webkit-scrollbar {
+  width: 4px;
+}
+
+.hex-codes::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.hex-codes::-webkit-scrollbar-thumb {
+  background: #00FFFF;
+  border-radius: 2px;
+}
